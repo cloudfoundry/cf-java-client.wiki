@@ -1,4 +1,4 @@
-The operations API should attempt to mirror the semantics of the `cf` Command Line Interface. In particular:
+The operations API should attempt to mirror the semantics of the `cf` Command Line Interface (CLI). In particular:
 
-* Responses may contain auxiliary information. For instance, when listing routes, each route includes the applications, if any, bound to the route even though an application is not strictly part of a route.
+* Responses may contain auxiliary information where this information appears in the CLI. For instance, when listing routes, each route includes the applications, if any, bound to the route even though an application is not strictly part of a route. This mirrors the behaviour of `cf routes`.
 * Responses may contain variable levels of detail for the same kind of object. This can be done using a  `...Summary` parent class and a `...Details` subclass. Alternatively, if a request can return varying levels of detail, the response can include a reference to another class holding the details in which case a `null` reference implies the details are omitted.
