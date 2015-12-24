@@ -1,6 +1,6 @@
 The operations API is intended to be a programmatic equivalent to the `cf` Command Line Interface (CLI). The following guidelines describe this equivalence.
 
-* The operations API should attempt to mirror the _semantics_ of the CLI.
+* The operations API should attempt to mirror the _semantics_ of the CLI. In particular, the same REST API calls should be used to implement each operation in the API and CLI (except that the API should avoid using the deprecated `?inline-relations-depth=<n>` query parameter. 
 * The structure of `cf` commands should map to the structure of the operations API.
 * Although the detailed syntax of the operations API is different from the CLI's syntax, the mapping between the two should be intuitive.
 * API responses may contain _more_ information than is output by the CLI. For example, a response may contain GUIDs even though these are not output by the CLI.
