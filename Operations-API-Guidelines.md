@@ -1,4 +1,9 @@
-The operations API should attempt to mirror the semantics of the `cf` Command Line Interface (CLI). In particular:
+The operations API is intended to be a programmatic equivalent to the `cf` Command Line Interface (CLI). The following guidelines describe this equivalence.
 
-* Responses may contain auxiliary information where this information appears in the CLI. For instance, when listing routes, each route includes the applications, if any, bound to the route even though an application is not strictly part of a route. This mirrors the behaviour of `cf routes`.
-* Responses may contain variable levels of detail for the same kind of object. This can be done using a  `...Summary` parent class and a `...Details` subclass. Alternatively, if a request can return varying levels of detail, the response can include a reference to another class holding the details in which case a `null` reference implies the details are omitted.
+* The operations API should attempt to mirror the _semantics_ of the CLI.
+* The structure of `cf` commands should map to the structure of the operations API.
+* Although the detailed syntax of the operations API is different from the CLI's syntax, the mapping between the two should be intuitive.
+* API responses may contain _more_ information than is output by the CLI. For example, a response may contain GUIDs even though these are not output by the CLI.
+* API response types should capture the information output by the CLI, even when this is not intrinsic to the types. For instance, the operations API for listing routes returns `Route` instances which include the applications, if any, bound to the route even though an application is not strictly part of a route. This corresponds to the output of `cf routes`.
+* When one operation returns more details than another operation for a given response type, subclassing may be used. The operation returning fewer details can return an object of type `XxxSummary` and the operation returning more details can return an object of type `XxxDetails` (a subclass of `XxxSummary`).
+* When a _single_ operation can return varying levels of detail depending on input options, the corresponding response type may include a reference to another class holding the details. A `null` reference is understood to mean the details are omitted. This is preferable to returning a `XxxSummary` type and requiring the user to downcast it to `XxxDetails` when details were requested.
